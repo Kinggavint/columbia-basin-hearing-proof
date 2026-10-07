@@ -49,29 +49,35 @@ export type Clinic = {
 };
 
 /**
- * Standard clinic hours supplied by the practice as a working placeholder.
- * Replace once the front desk confirms; the same object feeds both the visible
- * table and the JSON-LD so the two can never drift apart.
+ * Kennewick hours as confirmed by the practice. Doors open at 8:30, not 8:00:
+ * the team huddles before opening, and patients arriving at 8:00 on the
+ * strength of the website were finding the office closed.
+ *
+ * The same object feeds both the visible table and the JSON-LD, so the page and
+ * the schema can never disagree.
  */
-const STANDARD_HOURS: ClinicHours = {
+const KENNEWICK_HOURS: ClinicHours = {
   display: [
-    { days: "Monday to Thursday", hours: "8:00 am to 5:00 pm" },
-    { days: "Friday", hours: "8:00 am to 12:00 pm" },
+    { days: "Monday to Thursday", hours: "8:30 am to 5:00 pm" },
+    { days: "Friday", hours: "8:30 am to 12:00 pm" },
     { days: "Saturday and Sunday", hours: "Closed" },
   ],
   spec: [
-    { days: ["Monday", "Tuesday", "Wednesday", "Thursday"], opens: "08:00", closes: "12:00" },
-    { days: ["Monday", "Tuesday", "Wednesday", "Thursday"], opens: "13:00", closes: "17:00" },
-    { days: ["Friday"], opens: "08:00", closes: "12:00" },
+    { days: ["Monday", "Tuesday", "Wednesday", "Thursday"], opens: "08:30", closes: "12:30" },
+    { days: ["Monday", "Tuesday", "Wednesday", "Thursday"], opens: "13:30", closes: "17:00" },
+    { days: ["Friday"], opens: "08:30", closes: "12:00" },
   ],
-  note: "Closed for lunch from 12:00 pm to 1:00 pm, Monday through Thursday.",
+  note: "Closed for lunch from 12:30 pm to 1:30 pm, Monday through Thursday.",
 };
 
-const APPOINTMENT_ONLY: ClinicHours = {
-  display: [{ days: "Monday to Friday", hours: "By appointment only" }],
-  spec: null,
-  note: "Call ahead to book. We schedule Walla Walla visits around the days our audiology team is in town.",
-};
+/** For a clinic that keeps no walk-in hours. `note` says why, in that clinic's terms. */
+function appointmentOnly(note: string): ClinicHours {
+  return {
+    display: [{ days: "Monday to Friday", hours: "By appointment only" }],
+    spec: null,
+    note,
+  };
+}
 
 export const CLINICS: Clinic[] = [
   {
@@ -88,7 +94,7 @@ export const CLINICS: Clinic[] = [
     cityStateZip: "Kennewick, WA 99336",
     mapQuery: "4015 W Clearwater Ave Ste C, Kennewick, WA 99336",
     geo: { lat: 46.2120167, lng: -119.1750392 },
-    hours: STANDARD_HOURS,
+    hours: KENNEWICK_HOURS,
     intro: [
       "Our Kennewick clinic on West Clearwater Avenue is the practice's main location and where most Tri-Cities patients are seen. It is the office with the fullest diagnostic setup, which means a single visit can cover the whole picture: a comprehensive audiological evaluation, a conversation about what the results actually mean for your daily life, and a plan you can start on the same week.",
       "Columbia Basin Hearing Center has been caring for hearing in the Columbia Basin for close to fifty years. That length of time matters more than it sounds. It means we have followed patients through second and third sets of hearing aids, through changes in insurance, and through the point where someone finally decides that asking people to repeat themselves is not something they want to keep doing.",
@@ -150,11 +156,13 @@ export const CLINICS: Clinic[] = [
     cityStateZip: "West Richland, WA 99353",
     mapQuery: "1468 Bombing Range Rd, West Richland, WA 99353",
     geo: { lat: 46.288242, lng: -119.3504331 },
-    hours: STANDARD_HOURS,
+    hours: appointmentOnly(
+      "Call (509) 214-0330 to book. There are no walk-in hours at this location, so please call before coming in.",
+    ),
     intro: [
       "Our West Richland clinic sits on Bombing Range Road, the road most of West Richland uses to get anywhere. It exists for a straightforward reason: a lot of our patients live on this side of the river and did not love the idea of crossing into Kennewick every time a hearing aid needed adjusting.",
       "The clinic handles the full range of everyday audiology care. Comprehensive hearing evaluations, hearing aid fittings and follow-up programming, cleanings and repairs, custom hearing protection, and tinnitus support are all available here. It is the same practice, the same records, and the same standard of care as our Kennewick office, in a building that is a great deal easier to get to if you live in West Richland or the western edge of Richland.",
-      "Hearing aids need more attention in the first few months than most people expect. Having somewhere close by to drop in for a quick adjustment is often the difference between a device that gets worn and one that ends up in a drawer.",
+      "Hearing aids need more attention in the first few months than most people expect. Having a clinic close by for a quick adjustment appointment is often the difference between a device that gets worn and one that ends up in a drawer.",
     ],
     serves: ["West Richland", "Richland", "Benton City", "Prosser", "Kennewick"],
     gettingHere: [
@@ -212,7 +220,9 @@ export const CLINICS: Clinic[] = [
     cityStateZip: "Walla Walla, WA 99362",
     mapQuery: "300 S 2nd Ave, Walla Walla, WA 99362",
     geo: { lat: 46.063971, lng: -118.337257 },
-    hours: APPOINTMENT_ONLY,
+    hours: appointmentOnly(
+      "Call ahead to book. We schedule Walla Walla visits around the days our audiology team is in town.",
+    ),
     intro: [
       "Our Walla Walla clinic is at 300 S. 2nd Ave., close to the middle of town. It runs by appointment, which means the day is built around the people who have booked rather than around a waiting room. Call ahead and we will find you a time.",
       "Walla Walla has not historically had a great deal of audiology choice, and that is precisely why we are here. Patients in the valley should not have to drive to the Tri-Cities for a hearing test, a set of hearing aids, or the follow-up appointments that make those hearing aids actually work. Evaluations, fittings, programming, repairs and tinnitus care are all available at this location.",

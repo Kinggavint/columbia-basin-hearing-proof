@@ -68,6 +68,11 @@ function Locations() {
                     </div>
                   ))}
                 </dl>
+                {clinic.hours.note && (
+                  <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                    {clinic.hours.note}
+                  </p>
+                )}
 
                 <div className="mt-auto space-y-3 pt-6">
                   <a

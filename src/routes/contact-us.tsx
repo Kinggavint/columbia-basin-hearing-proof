@@ -1,6 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/layout";
-import { CallToAction, PageHero, Section, SectionHeading, pageMeta } from "@/components/site/blocks";
+import {
+  CallToAction,
+  PageHero,
+  Section,
+  SectionHeading,
+  pageMeta,
+} from "@/components/site/blocks";
 import { PRIMARY_PHONE, PRIMARY_TEL } from "@/components/site/content";
 import { CLINICS } from "@/components/site/locations";
 import { PATIENT_PORTAL } from "@/components/site/nav";
@@ -61,7 +67,10 @@ function Field({
 }
 
 function ContactUs() {
-  const { status, handleSubmit } = useLeadForm("New website enquiry — Contact Us page", "contact_us");
+  const { status, handleSubmit } = useLeadForm(
+    "New website enquiry — Contact Us page",
+    "contact_us",
+  );
 
   return (
     <SiteLayout>
@@ -69,8 +78,7 @@ function ContactUs() {
         eyebrow="Contact us"
         title={
           <>
-            Reach out to us — we&apos;ll{" "}
-            <span className="text-accent">call you back.</span>
+            Reach out to us — we&apos;ll <span className="text-accent">call you back.</span>
           </>
         }
         lead="If you have any feedback to share, wish to schedule an appointment for a hearing screening, or seek consultation, kindly complete the form, ensuring to include your phone number for follow-up. Our dedicated Patient Ambassadors will promptly reach out to arrange an appointment or forward your message to the relevant department."
@@ -176,6 +184,11 @@ function ContactUs() {
                     </div>
                   ))}
                 </dl>
+                {loc.hours.note && (
+                  <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                    {loc.hours.note}
+                  </p>
+                )}
                 <div className="mt-auto pt-6">
                   <Link
                     to={`/${loc.slug}`}
