@@ -22,7 +22,6 @@ const CONTENT_PATHS = [
   "/online-hearing-screening",
   "/effectively-communicating-with-a-hearing-loss",
   "/otc-legislation",
-  "/hearing-heroes",
   "/sound-shield-program",
   "/patient-ambassador-program",
   "/tinnitus-relief-management-program",

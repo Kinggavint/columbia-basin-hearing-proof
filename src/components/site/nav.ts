@@ -30,7 +30,6 @@ export const NAV: NavItem[] = [
     label: "Resources",
     to: "/the-library",
     children: [
-      { label: "Hearing Heroes", to: "/hearing-heroes" },
       { label: "Sound Shield Program", to: "/sound-shield-program" },
       { label: "Patient Ambassador Program", to: "/patient-ambassador-program" },
       { label: "Tinnitus Management & Care Program", to: "/tinnitus-relief-management-program" },
